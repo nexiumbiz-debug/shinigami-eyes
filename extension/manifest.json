@@ -18,6 +18,7 @@
                 "*://*.reddit.com/*",
                 "*://*.twitter.com/*",
                 "*://*.x.com/*",
+                "*://*.linkedin.com/*",
                 "*://*.medium.com/*",
                 "*://disqus.com/*",
                 "*://tumblr.com/*",

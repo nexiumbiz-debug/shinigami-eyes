@@ -8,6 +8,7 @@ if (hostname == 'mobile.twitter.com' || hostname == 'mobile.x.com' || hostname =
 if (hostname.endsWith('.reddit.com')) hostname = 'reddit.com';
 if (hostname.endsWith('.facebook.com')) hostname = 'facebook.com';
 if (hostname.endsWith('.youtube.com')) hostname = 'youtube.com';
+if (hostname.endsWith('.linkedin.com')) hostname = 'linkedin.com';
 
 var myself: string = null;
 var isMastodon: boolean = null;
@@ -631,6 +632,11 @@ function getIdentifierFromURLIgnoreBridges(url: URL): string {
         return 'reddit.com' + getPartialPath(pathname, 2);
     } else if (domainIs(host, 'twitter.com') || domainIs(host, 'x.com')) {
         return 'twitter.com' + getPartialPath(url.pathname, 1);
+    } else if (domainIs(host, 'linkedin.com')) {
+        const section = getPathPart(url.pathname, 0);
+        if (section && ['company', 'groups', 'in', 'pub', 'school', 'showcase'].includes(section))
+            return 'linkedin.com' + getPartialPath(url.pathname, 2);
+        return null;
     } else if (domainIs(host, 'youtube.com')) {
         const pathname = url.pathname;
         if (pathname.startsWith('/user/') || pathname.startsWith('/c/') || pathname.startsWith('/channel/'))
@@ -824,6 +830,8 @@ function getBadIdentifierReason(identifier: string, url: string, target: HTMLEle
         identifier == 'twitter.com/threader_app') return 'This is user is a bot.';
     if (identifier == 'twitter.com/hashtag') return 'Hashtags cannot be labeled, only users.';
     if (url.includes('youtube.com/watch')) return 'Only channels can be labeled, not specific videos.';
+    if (url.includes('linkedin.com/feed/') || url.includes('linkedin.com/posts/'))
+        return 'Only LinkedIn profiles, companies, schools, showcase pages, and groups can be labeled, not individual posts.';
     if (url.includes('reddit.com/') && url.includes('/comments/')) return 'Only users and subreddits can be labeled, not specific posts.';
     if (url.includes('facebook.com') && (
         url.includes('/posts/') ||

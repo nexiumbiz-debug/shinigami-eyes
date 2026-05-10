@@ -678,6 +678,7 @@ const socialNetworkPatterns = [
     "*://*.twitter.com/*",
     "*://*.x.com/*",
     "*://*.t.co/*",
+    "*://*.linkedin.com/*",
     "*://*.bsky.app/*",
     "*://*.bsky.social/*",
     "*://*.medium.com/*",
